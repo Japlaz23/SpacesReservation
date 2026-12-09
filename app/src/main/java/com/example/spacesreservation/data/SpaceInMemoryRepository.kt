@@ -63,10 +63,6 @@ object SpaceRepository {
     fun getSpaces(): List<Space> = spaces
     fun getSpaces(name: String): List<Space> = spaces.filter { it.name.contains(name, ignoreCase = true) }
 
-    fun getSpaces(name: String? = null): List<Space> =
-        if (name.isNullOrBlank()) spaces
-        else spaces.filter { it.name.contains(name, ignoreCase = true) }
-
     fun getSpaceById(id: Int): Space? = spaces.find { it.id == id }
 
     fun getAvailableHours(): List<String> = availableHours
