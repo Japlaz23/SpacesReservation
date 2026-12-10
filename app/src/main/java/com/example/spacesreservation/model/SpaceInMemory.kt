@@ -1,6 +1,4 @@
-package com.example.spacesreservation.data
-
-import androidx.compose.ui.text.toLowerCase
+package com.example.spacesreservation.model
 
 enum class SpaceType(val label: String) {
     SPORT("Esport"),

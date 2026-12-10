@@ -1,4 +1,4 @@
-package com.example.spacesreservation.data
+package com.example.spacesreservation.model
 
 data class Booking(
     val id: Int,

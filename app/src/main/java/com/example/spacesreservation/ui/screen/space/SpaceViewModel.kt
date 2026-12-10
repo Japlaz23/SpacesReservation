@@ -1,8 +1,8 @@
 package com.example.spacesreservation.ui.screen.space
 
 import androidx.lifecycle.ViewModel
-import com.example.spacesreservation.data.Space
-import com.example.spacesreservation.data.SpaceRepository
+import com.example.spacesreservation.model.Space
+import com.example.spacesreservation.model.SpaceRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
