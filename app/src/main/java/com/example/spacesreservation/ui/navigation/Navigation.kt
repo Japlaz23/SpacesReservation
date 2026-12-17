@@ -22,28 +22,35 @@ fun Navigator() {
         navController = navController,
         startDestination = Routes.Spaces.route
     ) {
+
         composable(Routes.Spaces.route) {
             val state by spacesViewModel.uiState.collectAsState()
 
             SpaceListScreen(
                 uiState = state,
-                onSearchQueryChange = spacesViewModel::onSearchQueryChange,
-                onSpaceClick = { space ->
-                    spacesViewModel.onSelectSpace(space)
+                onSearchQueryChange = { spacesViewModel.onSearchQueryChange(it) },
+                onSpaceClick = {
+                    spacesViewModel.onSelectSpace(it)
                     navController.navigate(Routes.SpaceDetail.route)
                 },
-                onMyBookingsClick = { navController.navigate(Routes.MyBookings.route) }
+                onMyBookingsClick = {
+                    navController.navigate(Routes.MyBookings.route)
+                }
             )
         }
 
         composable(Routes.SpaceDetail.route) {
             val state by spacesViewModel.uiState.collectAsState()
 
-            state.selectedSpace?.let { space ->
+            if (state.selectedSpace != null) {
                 SpaceDetailScreen(
-                    space = space,
-                    onBack = { navController.popBackStack() },
-                    onContinue = { navController.navigate(Routes.BookingForm.route) }
+                    space = state.selectedSpace!!,
+                    onBack = {
+                        navController.popBackStack()
+                    },
+                    onContinue = {
+                        navController.navigate(Routes.BookingForm.route)
+                    }
                 )
             }
         }
@@ -53,10 +60,12 @@ fun Navigator() {
 
             BookingFormScreen(
                 space = state.selectedSpace,
-                onBack = { navController.popBackStack() },
+                onBack = {
+                    navController.popBackStack()
+                },
                 onConfirm = {
                     navController.navigate(Routes.MyBookings.route) {
-                        popUpTo(Routes.Spaces.route) { inclusive = false }
+                        popUpTo(Routes.Spaces.route)
                     }
                 }
             )
@@ -64,7 +73,9 @@ fun Navigator() {
 
         composable(Routes.MyBookings.route) {
             MyBookingsScreen(
-                onBackToSpaces = { navController.popBackStack(Routes.Spaces.route, false) }
+                onBackToSpaces = {
+                    navController.popBackStack(Routes.Spaces.route, false)
+                }
             )
         }
     }
